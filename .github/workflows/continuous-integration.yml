@@ -5,7 +5,7 @@ on: [pull_request_target]
 jobs:
   test-saucelabs:
     name: Browser tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, sky-ops]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
           SAUCE_ACCESS_KEY: ${{secrets.SAUCE_ACCESS_KEY}}
 
   test-node:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, sky-ops]
     strategy:
       matrix:
         node-version:
@@ -48,7 +48,7 @@ jobs:
         run: npm run test-node
 
   test-typings:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, sky-ops]
     strategy:
       matrix:
         ts-version:
@@ -73,7 +73,7 @@ jobs:
         run: npm run test-typings
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, sky-ops]
     name: Lint
     steps:
       - name: Checkout
